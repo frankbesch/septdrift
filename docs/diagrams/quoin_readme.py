@@ -12,8 +12,8 @@ spread (0 to 1) that opens its spacing and a height to pad to, and pair()
 grows the shorter one to its partner. Every figure comes from the caller;
 this module holds no data.
 
-Type (D-273): labels and figures are IBM Plex Mono, titles and notes IBM Plex
-Sans. svg() embeds a woff2 subset of each face and weight the chart uses, so
+Type (D-273, sans changed 2026-12-05 to match D-450): labels and figures are IBM
+Plex Mono, titles and notes Atkinson Hyperlegible Next (static Q330 and Q610 cuts). svg() embeds a woff2 subset of each face and weight the chart uses, so
 GitHub shows the same type on every device; text is wrapped on real glyph
 widths. Without fontTools or the font files it falls back to system fonts,
 and check-readme reports the missing embed. Text wears ink or ink2 only;
@@ -32,11 +32,12 @@ W = 360
 M, R = 16, 344  # left and right text margins
 CH = 0.6        # width of one monospace character, as a share of the font size (Plex Mono: 600/1000)
 MONO = 'ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace'
-SANS = '-apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif'
+SANS = '"Atkinson Hyperlegible Next", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif'
 FACES = {"mono": "QuoinMono", "sans": "QuoinSans"}
 FONT_FILES = {("mono", 400): "IBMPlexMono-Regular.otf", ("mono", 600): "IBMPlexMono-SemiBold.otf",
-              ("sans", 400): "IBMPlexSans-Regular.otf", ("sans", 600): "IBMPlexSans-SemiBold.otf"}
-FONT_DIRS = [os.environ.get("QUOIN_FONTS", ""), os.path.expanduser("~/Library/Fonts"), "/Library/Fonts"]
+              ("sans", 400): "AtkinsonHyperlegibleNext-Q330.ttf", ("sans", 600): "AtkinsonHyperlegibleNext-Q610.ttf"}
+FONT_DIRS = [os.environ.get("QUOIN_FONTS", ""), os.path.expanduser("~/Developer/fbos/promptkits/quoin/fonts/static"),
+             os.path.expanduser("~/Library/Fonts"), "/Library/Fonts"]
 
 
 def _fonttools():
@@ -272,7 +273,7 @@ GREEN, BLUE, OCHRE, RED, STEEL = range(5)
 
 
 def text(x, y, s, size, fill, anchor="start", weight=None, family=None):
-    """family None inherits the canvas face (Plex Mono); "sans" sets Plex Sans."""
+    """family None inherits the canvas face (Plex Mono); "sans" sets Atkinson Hyperlegible Next."""
     extra = ""
     if anchor != "start":
         extra += f' text-anchor="{anchor}"'
