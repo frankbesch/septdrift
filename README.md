@@ -17,11 +17,11 @@ brew install \
 ```
 
 Or from a checkout: `swift build -c release`; the binary is
-`.build/release/septdrift`. `septdrift --version` prints `0.1.0`.
+`.build/release/septdrift`. `septdrift --version` prints `0.2.0`.
 
 ## Status
 
-Spec v0.3.8. 136 tests pass on the fixture backend with no model calls
+Spec v0.3.9. 141 tests pass on the fixture backend with no model calls
 (`./scripts/test.sh`). Requires macOS 27.0 or later and Swift 6; Command Line
 Tools are enough. Live runs need Apple Intelligence on; fixture runs need
 nothing. Measured once on two Macs, below.
